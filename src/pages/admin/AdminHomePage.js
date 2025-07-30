@@ -74,7 +74,7 @@ const AdminHomePage = () => {
                         <StyledPaper>
                             <img src={Fees} alt="Fees" />
                             <Title>
-                                Fees Collection
+                                Fee Collection This Month
                             </Title>
                             <Data start={0} end={totalFees} duration={2} prefix="$" />
                         </StyledPaper>

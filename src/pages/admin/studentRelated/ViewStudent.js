@@ -85,7 +85,11 @@ const StudentDetailsSection = ({
                     <StyledTableCell>{userDetails.phone || 'N/A'}</StyledTableCell>
                 </StyledTableRow>
                 <StyledTableRow>
-                    <StyledTableCell>Fees</StyledTableCell>
+                    <StyledTableCell>Fee</StyledTableCell>
+                    <StyledTableCell>{userDetails.fees || 'N/A'}</StyledTableCell>
+                </StyledTableRow>
+                <StyledTableRow>
+                    <StyledTableCell>Fee Status</StyledTableCell>
                     <StyledTableCell>
                         <div style={{ display: 'flex', alignItems: 'center' }}>
                             {feeStatus === 'Paid' ? (

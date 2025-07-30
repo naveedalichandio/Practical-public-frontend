@@ -19,6 +19,7 @@ const TeacherDetails = () => {
     const { loading, teacherDetails, error } = useSelector((state) => state.teacher);
 
     const [value, setValue] = useState('1');
+    const [salaryStatus, setSalaryStatus] = useState('');
     const [showEditForm, setShowEditForm] = useState(false);
     const [message, setMessage] = useState("");
     const [showPopup, setShowPopup] = useState(false);
@@ -28,6 +29,7 @@ const TeacherDetails = () => {
     const [email, setEmail] = useState('');
     const [dob, setDob] = useState('');
     const [addressText, setAddressText] = useState('');
+    const [salary, setSalary] = useState('');
 
     useEffect(() => {
         dispatch(getTeacherDetails(teacherID));
@@ -40,11 +42,44 @@ const TeacherDetails = () => {
             setEmail(teacherDetails.email || '');
             setDob(teacherDetails.dateOfBirth ? teacherDetails.dateOfBirth.substring(0, 10) : '');
             setAddressText(teacherDetails.address || '');
+            setSalaryStatus(teacherDetails.salaryStatus || 'Unpaid');
+            setSalary(teacherDetails.salary || '');
         }
     }, [teacherDetails]);
 
     const handleTabChange = (event, newValue) => {
         setValue(newValue);
+    };
+
+    const handleSalaryAmountUpdate = () => {
+        const fields = {
+            salary: salary,
+        }
+        dispatch(updateTeacher(fields, teacherID)).then(() => {
+            dispatch(getTeacherDetails(teacherID));
+            setMessage("Salary updated successfully.");
+            setShowPopup(true);
+        }).catch((err) => {
+            console.error(err);
+            setMessage("Something went wrong.");
+            setShowPopup(true);
+        });
+    };
+
+    const handleSalaryStatusChange = () => {
+        const newStatus = salaryStatus === 'Paid' ? 'Unpaid' : 'Paid';
+        const fields = {
+            salaryStatus: newStatus,
+        }
+        dispatch(updateTeacher(fields, teacherID)).then(() => {
+            dispatch(getTeacherDetails(teacherID));
+            setMessage("Salary status updated successfully.");
+            setShowPopup(true);
+        }).catch((err) => {
+            console.error(err);
+            setMessage("Something went wrong.");
+            setShowPopup(true);
+        });
     };
 
     const submitHandler = (e) => {
@@ -85,6 +120,7 @@ const TeacherDetails = () => {
                             <TabList onChange={handleTabChange}>
                                 <Tab label="Details" value="1" />
                                 <Tab label="Subject Info" value="2" />
+                                <Tab label="Salary" value="3" />
                             </TabList>
                         </Box>
                         <Container sx={{ mt: 4 }}>
@@ -153,6 +189,36 @@ const TeacherDetails = () => {
                                         Add Subject
                                     </Button>
                                 )}
+                            </TabPanel>
+                            <TabPanel value="3">
+                                <Typography variant="h5" gutterBottom>Salary Information</Typography>
+                                <Table>
+                                    <TableBody>
+                                        <StyledTableRow>
+                                            <StyledTableCell>Salary</StyledTableCell>
+                                            <StyledTableCell>
+                                                <TextField
+                                                    value={salary}
+                                                    onChange={(e) => setSalary(e.target.value)}
+                                                    type="number"
+                                                    InputLabelProps={{
+                                                        shrink: true,
+                                                    }}
+                                                />
+                                            </StyledTableCell>
+                                        </StyledTableRow>
+                                        <StyledTableRow>
+                                            <StyledTableCell>Salary Status</StyledTableCell>
+                                            <StyledTableCell>{teacherDetails?.salaryStatus}</StyledTableCell>
+                                        </StyledTableRow>
+                                    </TableBody>
+                                </Table>
+                                <Button variant="contained" sx={styles.styledButton} onClick={handleSalaryAmountUpdate}>
+                                    Update Salary
+                                </Button>
+                                <Button variant="contained" sx={styles.styledButton} onClick={handleSalaryStatusChange}>
+                                    Change Status to {teacherDetails?.salaryStatus === 'Paid' ? 'Unpaid' : 'Paid'}
+                                </Button>
                             </TabPanel>
                         </Container>
                     </TabContext>

@@ -68,3 +68,19 @@ export const updateTeachSubject = (teacherId, teachSubject) => async (dispatch) 
         dispatch(getError(error));
     }
 }
+
+export const updateTeacherSalary = (id, fields) => async (dispatch) => {
+    dispatch(getRequest());
+    try {
+        const result = await axios.post(`${process.env.REACT_APP_BASE_URL}/TeacherSalary/${id}`, fields, {
+            headers: { 'Content-Type': 'application/json' },
+        });
+        if (result.data.message) {
+            dispatch(getFailed(result.data.message));
+        } else {
+            dispatch(postDone());
+        }
+    } catch (error) {
+        dispatch(getError(error));
+    }
+}
