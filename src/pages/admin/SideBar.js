@@ -11,6 +11,7 @@ import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
 import SupervisorAccountOutlinedIcon from '@mui/icons-material/SupervisorAccountOutlined';
 import ReportIcon from '@mui/icons-material/Report';
 import AssignmentIcon from '@mui/icons-material/Assignment';
+import MonetizationOnOutlinedIcon from '@mui/icons-material/MonetizationOnOutlined';
 
 const SideBar = () => {
     const location = useLocation();
@@ -58,6 +59,12 @@ const SideBar = () => {
                         <ReportIcon color={location.pathname.startsWith("/Admin/complains") ? 'primary' : 'inherit'} />
                     </ListItemIcon>
                     <ListItemText primary="Complains" />
+                </ListItemButton>
+                <ListItemButton component={Link} to="/Admin/expenses">
+                    <ListItemIcon>
+                        <MonetizationOnOutlinedIcon color={location.pathname.startsWith("/Admin/expenses") ? 'primary' : 'inherit'} />
+                    </ListItemIcon>
+                    <ListItemText primary="Expenses" />
                 </ListItemButton>
             </React.Fragment>
             <Divider sx={{ my: 1 }} />
