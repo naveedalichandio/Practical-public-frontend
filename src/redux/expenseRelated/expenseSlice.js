@@ -21,6 +21,7 @@ const expenseSlice = createSlice({
             state.response = null;
         },
         getFailed: (state, action) => {
+            state.expenses = [];
             state.response = action.payload;
             state.loading = false;
             state.error = null;
@@ -29,7 +30,8 @@ const expenseSlice = createSlice({
             state.loading = false;
             state.error = action.payload;
         },
-        postDone: (state) => {
+        postDone: (state, action) => {
+            state.expenses.push(action.payload);
             state.loading = false;
             state.error = null;
             state.response = null;

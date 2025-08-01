@@ -6,6 +6,7 @@ import { sclassReducer } from './sclassRelated/sclassSlice';
 import { teacherReducer } from './teacherRelated/teacherSlice';
 import { complainReducer } from './complainRelated/complainSlice';
 import { expenseReducer } from './expenseRelated/expenseSlice';
+import { financialReportReducer } from './financialReportRelated/financialReportSlice';
 
 const store = configureStore({
     reducer: {
@@ -15,7 +16,8 @@ const store = configureStore({
         notice: noticeReducer,
         complain: complainReducer,
         sclass: sclassReducer,
-        expense: expenseReducer
+        expense: expenseReducer,
+        financialReport: financialReportReducer
     },
 });
 

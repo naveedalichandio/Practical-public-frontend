@@ -137,6 +137,14 @@ const TeacherDetails = () => {
                                             <StyledTableCell>{teacherDetails?.phone || 'N/A'}</StyledTableCell>
                                         </StyledTableRow>
                                         <StyledTableRow>
+                                            <StyledTableCell>Salary</StyledTableCell>
+                                            <StyledTableCell>{teacherDetails?.salary || 'N/A'}</StyledTableCell>
+                                        </StyledTableRow>
+                                        <StyledTableRow>
+                                            <StyledTableCell>Salary status</StyledTableCell>
+                                            <StyledTableCell>{teacherDetails?.salaryStatus || 'N/A'}</StyledTableCell>
+                                        </StyledTableRow>
+                                        <StyledTableRow>
                                             <StyledTableCell>Email</StyledTableCell>
                                             <StyledTableCell>{teacherDetails?.email || 'N/A'}</StyledTableCell>
                                         </StyledTableRow>
