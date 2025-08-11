@@ -140,7 +140,7 @@ const SubjectForm = () => {
                   sx={styles.inputField}
                 >
                   <MenuItem value="">Select Teacher</MenuItem>
-                  {teachersList && teachersList.map((teacher) => (
+                  {teachersList.length && teachersList.map((teacher) => (
                     <MenuItem key={teacher._id} value={teacher._id}>
                       {teacher.name}
                     </MenuItem>

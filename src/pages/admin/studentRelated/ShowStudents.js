@@ -43,15 +43,10 @@ const ShowStudents = () => {
     const [message, setMessage] = React.useState("");
 
     const deleteHandler = (deleteID, address) => {
-        console.log(deleteID);
-        console.log(address);
-        setMessage("Sorry the delete function has been disabled for now.")
-        setShowPopup(true)
-
-        // dispatch(deleteUser(deleteID, address))
-        //     .then(() => {
-        //         dispatch(getAllStudents(currentUser._id));
-        //     })
+        dispatch(deleteUser(deleteID, address))
+            .then(() => {
+                dispatch(getAllStudents(currentUser._id));
+            })
     }
 
     const studentColumns = [
@@ -62,10 +57,10 @@ const ShowStudents = () => {
 
     const studentRows = studentsList && studentsList.length > 0 && studentsList.map((student) => {
         return {
-            name: student.name,
-            rollNum: student.rollNum,
-            sclassName: student.sclassName.sclassName,
-            id: student._id,
+            name: student?.name,
+            rollNum: student?.rollNum,
+            sclassName: student?.sclassName?.sclassName,
+            id: student?._id,
         };
     })
 

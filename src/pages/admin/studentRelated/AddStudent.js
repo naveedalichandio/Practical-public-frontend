@@ -154,7 +154,7 @@ const AddStudent = ({ situation }) => {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            inputProps={{ pattern: '[0-9]{10}' }}
+            // inputProps={{ pattern: '[0-9]{10}' }}
             required
           />
 

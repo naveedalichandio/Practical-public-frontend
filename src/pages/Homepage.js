@@ -17,7 +17,9 @@ const Homepage = () => {
                         <StyledTitle>
                             Welcome to
                             <br />
-                            School Management
+                            Practical Public School
+                            <br />
+                            Management
                             <br />
                             System
                         </StyledTitle>

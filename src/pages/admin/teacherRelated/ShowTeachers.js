@@ -45,14 +45,9 @@ const ShowTeachers = () => {
     }
 
     const deleteHandler = (deleteID, address) => {
-        console.log(deleteID);
-        console.log(address);
-        setMessage("Sorry the delete function has been disabled for now.")
-        setShowPopup(true)
-
-        // dispatch(deleteUser(deleteID, address)).then(() => {
-        //     dispatch(getAllTeachers(currentUser._id));
-        // });
+        dispatch(deleteUser(deleteID, address)).then(() => {
+            dispatch(getAllTeachers(currentUser._id));
+        });
     };
 
     const columns = [
@@ -61,7 +56,7 @@ const ShowTeachers = () => {
         { id: 'teachSclass', label: 'Class', minWidth: 170 },
     ];
 
-    const rows = teachersList.map((teacher) => {
+    const rows = teachersList.length > 0 ? teachersList?.map((teacher) => {
         return {
             name: teacher.name,
             teachSubject: teacher.teachSubject?.subName || null,
@@ -69,7 +64,7 @@ const ShowTeachers = () => {
             teachSclassID: teacher?.teachSclass?._id || null,
             id: teacher._id,
         };
-    });
+    }) : [];
 
     const actions = [
         {

@@ -258,7 +258,7 @@ const ViewSubject = () => {
             sx={{ mb: 2 }}
           >
             <MenuItem value="">Select Teacher</MenuItem>
-            {teachersList && teachersList.map((teacherItem) => (
+            {teachersList.length && teachersList?.map((teacherItem) => (
               <MenuItem key={teacherItem._id} value={teacherItem._id}>
                 {teacherItem.name}
               </MenuItem>
